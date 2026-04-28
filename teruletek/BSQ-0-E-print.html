@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buda Square — Ground Floor — E Wing · Available space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  /* =========================================================
+     A4 LANDSCAPE PRINT LAYOUT — Buda Square space sheet
+     297 mm × 210 mm
+     ========================================================= */
+  @import url('https://fonts.googleapis.com/css?family=Sora');
+
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Sora', sans-serif;
+    color: #233d4d;
+    background: #e8eaed;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* The sheet itself — fixed A4 landscape size on screen, fills @page on print */
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    margin: 24px auto;
+    background: #fff;
+    padding: 12mm 14mm;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media print {
+    body { background: #fff; }
+    .sheet {
+      margin: 0;
+      box-shadow: none;
+      width: 297mm;
+      height: 210mm;
+      page-break-after: avoid;
+    }
+  }
+
+  /* ====================== HEADER ====================== */
+  .pdf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6mm;
+    border-bottom: 1px solid #e6e8ea;
+  }
+  .pdf-logo {
+    height: 12mm;
+    width: auto;
+  }
+  .pdf-header-meta {
+    text-align: right;
+    font-size: 8pt;
+    color: #6b7480;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+  }
+  .pdf-header-meta strong {
+    color: #233d4d;
+    font-weight: 600;
+  }
+
+  /* ====================== BODY ======================
+     Two columns: left = floor plan, right = info
+  */
+  .pdf-body {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 8mm;
+    padding-top: 6mm;
+    padding-bottom: 5mm;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* --- left column: floor plan --- */
+  .pdf-floor {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pdf-floor-label {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #6b7480;
+    font-weight: 600;
+    margin-bottom: 3mm;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .pdf-floor-label::before {
+    content: '';
+    width: 18px;
+    height: 2px;
+    background: #fcbf4c;
+  }
+  .pdf-floor-frame {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #ebeef1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4mm;
+    min-height: 0;
+  }
+  .pdf-floor-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* --- right column: info --- */
+  .pdf-info {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .pdf-status {
+    margin-bottom: 4mm;
+  }
+  .pdf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    background: rgba(56,193,114,0.15);
+    color: #1d8043;
+  }
+  .pdf-pill::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .pdf-pill.coming-soon { background: rgba(254,127,45,0.18); color: #c4571e; }
+  .pdf-pill.reserved { background: rgba(108,117,125,0.16); color: #5a6268; }
+
+  .pdf-title {
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 4mm;
+    color: #233d4d;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .pdf-data {
+    border-top: 2px solid #fcbf4c;
+    margin-bottom: 4mm;
+  }
+  .pdf-data-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 1.8mm 0;
+    border-bottom: 1px solid #ebeef1;
+    gap: 4mm;
+  }
+  .pdf-data-row .key {
+    font-size: 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #6b7480;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .pdf-data-row .val {
+    font-weight: 600;
+    color: #233d4d;
+    font-size: 10pt;
+    text-align: right;
+  }
+  .pdf-data-row .val.large {
+    font-size: 14pt;
+  }
+  .pdf-data-row .val small {
+    font-weight: 400;
+    font-size: 7.5pt;
+    color: #8a92a0;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-left: 3px;
+  }
+
+  .pdf-desc {
+    font-size: 8.5pt;
+    line-height: 1.55;
+    color: #4d5560;
+    margin-bottom: 4mm;
+  }
+  .pdf-desc p { margin: 0 0 2.5mm; }
+  .pdf-desc p:last-child { margin: 0; }
+
+  .pdf-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+    margin-top: auto;
+  }
+  .pdf-photo {
+    aspect-ratio: 16 / 10;
+    background: linear-gradient(135deg, var(--gradStart, #c5d3da) 0%, var(--gradEnd, #6b8895) 100%);
+    overflow: hidden;
+  }
+  .pdf-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ====================== FOOTER (contact strip) ====================== */
+  .pdf-footer {
+    background: #233d4d;
+    color: #fff;
+    margin: 0 -14mm -12mm;
+    padding: 5mm 14mm;
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 8mm;
+    align-items: center;
+    border-top: 4px solid #fcbf4c;
+  }
+  .pdf-footer-logo img {
+    height: 9mm;
+    width: auto;
+    display: block;
+  }
+  .pdf-footer-address {
+    font-size: 8pt;
+    line-height: 1.6;
+  }
+  .pdf-footer-address .label {
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1mm;
+    display: block;
+  }
+  .pdf-footer-contacts {
+    display: flex;
+    gap: 6mm;
+    font-size: 8pt;
+    line-height: 1.5;
+  }
+  .pdf-footer-contacts .person {
+    flex: 1;
+  }
+  .pdf-footer-contacts .person .label {
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1mm;
+    display: block;
+  }
+  .pdf-footer-contacts .person .name {
+    font-weight: 700;
+    color: #fcbf4c;
+    margin-bottom: 0.5mm;
+  }
+
+  /* Print toolbar — only for screen view */
+  .pdf-toolbar {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 100;
+    background: #233d4d;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Sora', sans-serif;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  .pdf-toolbar button {
+    background: #fcbf4c;
+    color: #233d4d;
+    border: 0;
+    padding: 6px 14px;
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 3px;
+    margin-left: 10px;
+  }
+  .pdf-toolbar button:hover { background: #fff; }
+  @media print {
+    .pdf-toolbar { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pdf-toolbar">
+  Preview · Press Ctrl/Cmd + P to save as PDF
+  <button onclick="window.print()">Print → PDF</button>
+</div>
+
+<div class="sheet">
+
+  <!-- HEADER -->
+  <header class="pdf-header">
+    <img class="pdf-logo" src="../assets/logo-dark.svg" alt="Buda Square">
+    <div class="pdf-header-meta">
+      <strong>Available Space</strong><br>
+      Buda Square · Ref. BSQ-0-E
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <main class="pdf-body">
+
+    <!-- LEFT: floor plan -->
+    <div class="pdf-floor">
+      <div class="pdf-floor-label">Floor Plan</div>
+      <div class="pdf-floor-frame">
+        <img src="../images/BSQ-0-E-render.png" alt="Ground Floor — E Wing floor plan">
+      </div>
+    </div>
+
+    <!-- RIGHT: info -->
+    <div class="pdf-info">
+      <div class="pdf-status">
+        <span class="pdf-pill">Available</span>
+      </div>
+
+      <h1 class="pdf-title">Ground Floor — E Wing</h1>
+
+      <div class="pdf-data">
+        <div class="pdf-data-row">
+          <span class="key">Size</span>
+          <span class="val large">64 m² <small>net</small></span>
+        </div>
+        <div class="pdf-data-row">
+          <span class="key">Floor</span>
+          <span class="val">Ground floor</span>
+        </div>
+        <div class="pdf-data-row">
+          <span class="key">Wing</span>
+          <span class="val">E (next to E staircase)</span>
+        </div>
+        <div class="pdf-data-row">
+          <span class="key">Layout</span>
+          <span class="val">Open + 1 cellular + kitchen</span>
+        </div>
+        <div class="pdf-data-row">
+          <span class="key">Reference</span>
+          <span class="val">BSQ-0-E</span>
+        </div>
+      </div>
+
+      <div class="pdf-desc">
+        <p>A compact, well-proportioned unit on the ground floor of the E wing. The layout features a 44.42 m² open-plan office, a 10.90 m² cellular office, an 8.95 m² kitchen, and a dedicated WC.</p>
+        <p>Suitable for small teams of 6–10, satellite offices, or studio-style workspaces. Carpet flooring throughout the office areas, tiled finishes in the wet zones.</p>
+      </div>
+
+      <div class="pdf-photos">
+        <div class="pdf-photo" style="--gradStart:#d4dde3;--gradEnd:#7d97a5;"></div>
+        <div class="pdf-photo" style="--gradStart:#bcc8d0;--gradEnd:#5a7585;"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="pdf-footer">
+    <div class="pdf-footer-logo">
+      <img src="../assets/logo-light.svg" alt="Buda Square">
+    </div>
+    <div class="pdf-footer-address">
+      <span class="label">Address</span>
+      Budapest, Lajos u. 48, 1036
+    </div>
+    <div class="pdf-footer-contacts">
+      <div class="person">
+        <span class="label">Leasing</span>
+        <div class="name">Gergely Koó</div>
+        <div>(+36) 20-254-3929</div>
+        <div>gergely.koo@adventum.hu</div>
+      </div>
+      <div class="person">
+        <span class="label">Leasing</span>
+        <div class="name">Dankó Fanni</div>
+        <div>(+36) 20-400-9081</div>
+        <div>fanni.danko@eston.hu</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

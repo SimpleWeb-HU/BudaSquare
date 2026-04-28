@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Available Spaces — Buda Square</title>
+<meta name="theme-color" content="#233d4d">
+<link rel="stylesheet" href="assets/bsq-original.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- =========================================================
+     NAVBAR — copied verbatim from budasquare.com
+     ========================================================= -->
+<nav class="navbar navbar-expand-xl fixed-top bg-white py-3 px-md-5" id="menuNavbar">
+  <div class="container-fluid px-md-5">
+    <span class="navbar-brand p-0 bsq-nav-disabled">
+      <img class="img-fluid d-md-none" src="assets/logo-mark.svg" style="max-height: 38px;" id="navbarLogo" alt="Buda Square">
+      <img class="img-fluid d-none d-md-block" src="assets/logo-dark.svg" style="max-height: 38px;" id="navbarLogo2" alt="Buda Square">
+    </span>
+    <div class="hamburger navbar-toggler hamburger--spin border-0 p-0" id="navbar-collapse" tabindex="0" role="button" type="button" data-toggle="collapse" data-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="hamburger-box">
+        <span class="hamburger-inner"></span>
+      </span>
+    </div>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarContent">
+      <div id="navbar-menu">
+        <ul class="nav navbar-nav py-3 py-md-0 pt-5 pt-md-3 align-items-center">
+          <li class="nav-item py-3 py-md-0 px-md-4">
+            <span class="nav-link text-uppercase bsq-nav-disabled">Home</span>
+          </li>
+          <li class="nav-item py-3 py-md-0 px-md-4">
+            <span class="nav-link text-uppercase bsq-nav-disabled">The building</span>
+          </li>
+          <li class="nav-item py-3 py-md-0 px-md-4">
+            <span class="nav-link text-uppercase bsq-nav-disabled">Sustainability</span>
+          </li>
+          <li class="nav-item py-3 py-md-0 px-md-4">
+            <span class="nav-link text-uppercase bsq-nav-disabled">Location</span>
+          </li>
+          <li class="nav-item py-3 py-md-0 px-md-4">
+            <a class="nav-link text-uppercase active" href="index.html" title="Available spaces">Available spaces</a>
+          </li>
+          <li class="nav-item py-3 py-md-0 px-md-4 pr-md-0">
+            <span class="nav-link pr-md-0 text-uppercase bsq-nav-disabled">Contact</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- ========================================================
+       PAGE HERO
+       ======================================================== -->
+  <section class="bsq-page-hero bsq-hero-fullbar">
+    <h1>Available Spaces</h1>
+    <p class="lead">Currently available offices and service units at Buda Square.</p>
+  </section>
+
+  <!-- ========================================================
+       FILTERS BAR — sticky
+       ======================================================== -->
+  <section class="bsq-filters">
+    <div class="bsq-filters-inner">
+      <div class="bsq-filters-row">
+        <div class="bsq-field">
+          <label for="filterFloor">Floor</label>
+          <select id="filterFloor">
+            <option value="all">All floors</option>
+            <option value="0">Ground floor</option>
+            <option value="2">2nd floor</option>
+            <option value="4">4th floor</option>
+          </select>
+        </div>
+        <div class="bsq-field">
+          <label for="filterStatus">Status</label>
+          <select id="filterStatus">
+            <option value="all">All statuses</option>
+            <option value="available">Available</option>
+            <option value="coming-soon">Coming soon</option>
+            <option value="reserved">Reserved</option>
+          </select>
+        </div>
+        <div class="bsq-field">
+          <label for="filterSize">Size</label>
+          <select id="filterSize">
+            <option value="all">All sizes</option>
+            <option value="small">Up to 100 m²</option>
+            <option value="medium">100 – 250 m²</option>
+            <option value="large">250 m² and above</option>
+          </select>
+        </div>
+        <button class="bsq-clear-btn" id="clearFilters">Clear filters</button>
+      </div>
+      <div class="bsq-result-summary" id="resultSummary">
+        <strong>0</strong> spaces shown
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       DESKTOP TABLE
+       ======================================================== -->
+  <section class="bsq-list-wrap">
+    <table class="bsq-table" id="spacesTable">
+      <thead>
+        <tr>
+          <th>Space</th>
+          <th>Floor</th>
+          <th>Size</th>
+          <th>Status</th>
+          <th>Description</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="spacesTableBody">
+        <!-- rows injected by JS -->
+      </tbody>
+    </table>
+    <div class="bsq-no-results" id="noResults" style="display:none;">
+      <h3>No spaces match your filters</h3>
+      <p>Try removing one of the filters, or clear all to see every space.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       MOBILE CARDS
+       ======================================================== -->
+  <section class="bsq-mobile-list" id="spacesMobile">
+    <!-- cards injected by JS -->
+  </section>
+</main>
+
+<!-- =========================================================
+     FOOTER — copied verbatim from budasquare.com
+     ========================================================= -->
+<footer id="contact" class="bg-dark text-white py-5">
+  <div class="container-fluid p-md-5 py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <h2 class="mb-md-5 font-weight-bold">CONTACT</h2>
+        <div class="d-md-none my-4">
+          <span class="text-decoration-none bsq-foot-disabled">
+            <img src="assets/linkedin.svg" class="img-fluid m-2" style="max-height: 41px" alt="LinkedIn icon">
+          </span>
+          <span class="text-decoration-none bsq-foot-disabled">
+            <img src="assets/facebook.svg" class="img-fluid m-2" style="max-height: 41px" alt="Facebook icon">
+          </span>
+          <span class="text-decoration-none bsq-foot-disabled">
+            <img src="assets/instagram.svg" class="img-fluid m-2" style="max-height: 41px" alt="Instagram icon">
+          </span>
+        </div>
+        <div class="address-line mb-3 footer-text">
+          <img src="assets/icon-address.svg" class="mr-2" width="21" alt="Address icon">Budapest, Lajos u. 48, 1036
+        </div>
+        <p class="footer-text mb-4">Interested in renting offices in Buda Square?</p>
+        <p class="footer-text underline d-inline">Get in touch with our team:</p>
+        <div class="staff-members">
+          <div class="my-4">
+            <p class="font-weight-bold mb-0">Gergely Koó</p>
+            <p class="mb-0">(+36) 20-254-3929</p>
+            <p class="mb-0">gergely.koo@adventum.hu</p>
+          </div>
+          <div class="my-4">
+            <p class="font-weight-bold mb-0">Dankó Fanni</p>
+            <p class="mb-0">(+36) 20-400-9081</p>
+            <p class="mb-0">fanni.danko@eston.hu</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 text-md-right">
+        <div class="d-none d-md-block px-2">
+          <span class="text-decoration-none bsq-foot-disabled">
+            <img src="assets/linkedin.svg" class="img-fluid m-2" style="max-height: 41px" alt="LinkedIn icon">
+          </span>
+          <span class="text-decoration-none bsq-foot-disabled">
+            <img src="assets/facebook.svg" class="img-fluid m-2" style="max-height: 41px" alt="Facebook icon">
+          </span>
+          <span class="text-decoration-none bsq-foot-disabled">
+            <img src="assets/instagram.svg" class="img-fluid m-2" style="max-height: 41px" alt="Instagram icon">
+          </span>
+        </div>
+        <img src="assets/logo-light.svg" alt="horizontal logo" id="footerLogo">
+        <p class="mb-0 pt-4 powered">©2026 - <span class="text-white bsq-foot-disabled">BECAUSE</span> <span class="px-2">|</span> All right reserved</p>
+        <p class="powered">
+          <span class="text-white bsq-foot-disabled">Cookies</span>
+          <span class="px-2">|</span>
+          <span class="text-white bsq-foot-disabled">Term of use</span>
+          <span class="px-2">|</span>
+          <span class="text-white bsq-foot-disabled">Privacy Policy</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/bsq-original.js"></script>
+<script src="assets/spaces-data.js"></script>
+<script src="assets/common.js"></script>
+<script>
+// =========================================================
+// LIST PAGE LOGIC
+// =========================================================
+(function() {
+  var spaces = window.BSQ_SPACES || [];
+  var tbody = document.getElementById('spacesTableBody');
+  var mobile = document.getElementById('spacesMobile');
+  var summary = document.getElementById('resultSummary');
+  var noResults = document.getElementById('noResults');
+  var table = document.getElementById('spacesTable');
+
+  var filterFloor = document.getElementById('filterFloor');
+  var filterStatus = document.getElementById('filterStatus');
+  var filterSize = document.getElementById('filterSize');
+  var clearBtn = document.getElementById('clearFilters');
+
+  var STATUS_LABELS = {
+    'available': 'Available',
+    'coming-soon': 'Coming soon',
+    'reserved': 'Reserved'
+  };
+
+  function fmtSize(s) {
+    return s.sizeSqm.toLocaleString('en-US', { maximumFractionDigits: 0 }) + ' m²';
+  }
+
+  function detailUrl(s) {
+    // Demo: only BSQ-0-E has a real detail page; every row points to it
+    return 'teruletek/BSQ-0-E.html';
+  }
+
+  function passesFilters(s) {
+    if (filterFloor.value !== 'all' && String(s.floor) !== filterFloor.value) return false;
+    if (filterStatus.value !== 'all' && s.status !== filterStatus.value) return false;
+    if (filterSize.value !== 'all') {
+      if (filterSize.value === 'small' && s.sizeSqm > 100) return false;
+      if (filterSize.value === 'medium' && (s.sizeSqm < 100 || s.sizeSqm > 250)) return false;
+      if (filterSize.value === 'large' && s.sizeSqm < 250) return false;
+    }
+    return true;
+  }
+
+  function render() {
+    var filtered = spaces.filter(passesFilters);
+
+    summary.innerHTML = '<strong>' + filtered.length + '</strong> ' +
+      (filtered.length === 1 ? 'space' : 'spaces') +
+      ' shown of <strong>' + spaces.length + '</strong> total';
+
+    if (filtered.length === 0) {
+      noResults.style.display = '';
+      table.style.display = 'none';
+      mobile.innerHTML = '';
+      return;
+    }
+    noResults.style.display = 'none';
+    table.style.display = '';
+
+    tbody.innerHTML = filtered.map(function(s) {
+      var rowClass = s.status === 'reserved' ? ' class="row-reserved"' : '';
+      var url = detailUrl(s);
+      return '<tr' + rowClass + ' data-href="' + url + '">' +
+        '<td class="name">' + s.name + '<div class="bsq-id-sub">' + s.id + '</div></td>' +
+        '<td>' + s.floorLabel + '</td>' +
+        '<td>' + fmtSize(s) + '</td>' +
+        '<td><span class="bsq-pill ' + s.status + '">' + STATUS_LABELS[s.status] + '</span></td>' +
+        '<td class="desc">' + s.shortDesc + '</td>' +
+        '<td class="arrow"><span>' + (s.status === 'reserved' ? '—' : '→') + '</span></td>' +
+        '</tr>';
+    }).join('');
+
+    mobile.innerHTML = filtered.map(function(s) {
+      var clsExtra = s.status === 'reserved' ? ' reserved' : '';
+      var url = detailUrl(s);
+      return '<div class="bsq-mcard' + clsExtra + '" data-href="' + url + '">' +
+        '<div class="top">' +
+          '<div><h3>' + s.name + '</h3><div class="bsq-id-sub">' + s.id + '</div></div>' +
+          '<span class="bsq-pill ' + s.status + '">' + STATUS_LABELS[s.status] + '</span>' +
+        '</div>' +
+        '<div class="meta">' +
+          '<span><strong>' + s.floorLabel + '</strong></span>' +
+          '<span class="dot">•</span>' +
+          '<span><strong>' + fmtSize(s) + '</strong></span>' +
+        '</div>' +
+        '<div class="desc">' + s.shortDesc + '</div>' +
+        '<div class="footer">' +
+          '<span class="label">' + (s.status === 'reserved' ? 'View details' : 'View details →') + '</span>' +
+          '<span class="arrow">' + (s.status === 'reserved' ? '' : '→') + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    document.querySelectorAll('[data-href]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        window.location.href = el.dataset.href;
+      });
+    });
+  }
+
+  filterFloor.addEventListener('change', render);
+  filterStatus.addEventListener('change', render);
+  filterSize.addEventListener('change', render);
+  clearBtn.addEventListener('click', function() {
+    filterFloor.value = 'all';
+    filterStatus.value = 'all';
+    filterSize.value = 'all';
+    render();
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
